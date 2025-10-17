@@ -1,0 +1,121 @@
+/* Variables for easy theme switching */
+:root {
+  --primary-color: #f77f00; /* A vibrant, modern accent color (e.g., a warm orange) */
+  --background-dark: #1e1e2f;
+  --card-background: #282c34;
+  --text-light: #e0e0e0;
+  --text-main: #ffffff;
+  --focus-glow: 0 0 15px rgba(247, 127, 0, 0.7);
+}
+
+.pomodoroContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--background-dark);
+  font-family: 'Inter', sans-serif; /* Use a modern, clean font */
+  padding: 20px;
+}
+
+.pomodoroCard {
+  background-color: var(--card-background);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Subtle lift */
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* --- Timer Display --- */
+.timerDisplay {
+  margin-bottom: 40px;
+  color: var(--text-main);
+}
+
+.time {
+  font-size: 6rem; /* Huge, central time display */
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin: 0;
+  text-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mode {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-light);
+  margin-top: -10px;
+}
+
+/* --- Control Buttons --- */
+.controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.mainBtn, .resetBtn, .soundBtn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.mainBtn {
+  flex-grow: 1;
+  background-color: var(--primary-color);
+  color: var(--card-background); /* Dark text on bright button */
+  box-shadow: 0 5px 10px rgba(247, 127, 0, 0.3);
+}
+
+.mainBtn:hover {
+  background-color: #ff9124; /* Slightly lighter on hover */
+}
+
+.resetBtn {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 2px solid var(--text-light);
+}
+
+.resetBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.resetBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #666;
+  color: #666;
+}
+
+/* --- Ambient Sounds --- */
+.ambientSounds {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.soundBtn {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+
+.soundBtn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.soundBtn.active {
+  background-color: var(--primary-color);
+  color: var(--card-background);
+  box-shadow: var(--focus-glow);
+}

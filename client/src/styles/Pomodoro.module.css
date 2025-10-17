@@ -1,0 +1,170 @@
+/* --- Base Pomodoro Styles --- */
+.pomodoroCard {
+  background: #2c3e50; /* Darker background for contrast */
+  color: white;
+  border-radius: var(--border-radius);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative; /* Needed for the Focus Toggle Button */
+}
+
+.timerDisplay {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e7e7e7;
+}
+
+.controls {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.mainBtn {
+  flex-grow: 0;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+}
+
+.mainBtn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.resetBtn {
+  background: none;
+  color: #ccc;
+  border: 1px solid #ccc;
+  padding: 12px 30px;
+  font-size: 1rem;
+}
+
+.resetBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Button to initiate Focus Mode (in the small card) */
+.focusToggleBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  color: #ccc;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+}
+
+.focusToggleBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* --- Focus Mode Styles (Full Screen) --- */
+.focusModeContainer {
+  position: relative; /* 💡 FIX 1: Essential for the pseudo-element overlay */
+  z-index: 1; /* Ensure content is above the overlay */
+  
+  /* Fallback color if API key is missing or image fails */
+  background-color: #212121; 
+  background-size: cover; 
+  background-position: center;
+  
+
+  color: white;
+  justify-content: space-around; 
+}
+
+/* 💡 FIX 3: Pseudo-element to apply the dark overlay */
+.focusModeContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* The semi-transparent black layer */
+  z-index: -1; /* Place it behind the timer content (.timerContent) */
+}
+
+/* Content within Focus Mode */
+.timerContent {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4); /* Subtle backing for readability */
+  border-radius: var(--border-radius);
+  z-index: 10; /* Ensure timer is clearly above the overlay */
+}
+
+.timerContent .timerDisplay {
+  font-size: 8rem; 
+  margin-bottom: 40px;
+}
+
+/* Exit Button in Focus Mode */
+.exitFocusBtn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background-color: #e74c3c; /* Red color for exit action */
+  padding: 15px 25px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+}
+
+.exitFocusBtn:hover {
+  background-color: #c0392b;
+}
+
+/* Scene Selector Panel */
+.sceneSelector {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 80%;
+}
+
+.sceneSelector h3 {
+    color: var(--color-text-main);
+    margin-top: 0;
+}
+
+
+.sceneButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sceneBtn {
+  background: #f1f1f1;
+  color: var(--color-text-main);
+  border: 1px solid #ccc;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.sceneBtn:hover {
+  background: #e0e0e0;
+}
+
+.sceneBtn.activeScene {
+  background: var(--color-primary); /* Use the coral color */
+  color: white;
+  border-color: var(--color-primary);
+}

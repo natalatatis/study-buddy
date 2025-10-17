@@ -1,0 +1,112 @@
+.todoContainer {
+  width: 100%;
+}
+
+/* --- Input Form --- */
+.todoForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.todoForm input {
+  flex-grow: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: border-color 0.3s;
+}
+
+.todoForm input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.addBtn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* --- Task List --- */
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taskItem, .taskDone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fdfdfd;
+  border-radius: 8px;
+  padding: 10px 15px;
+  box-shadow: var(--shadow-subtle);
+  transition: background-color 0.2s;
+}
+
+.taskDone {
+  background: #f9f9f9;
+}
+
+.taskLabel {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  cursor: pointer;
+}
+
+.taskText {
+  font-size: 1rem;
+  text-align: left;
+  margin-left: 12px;
+  transition: color 0.3s, text-decoration 0.3s;
+}
+
+.taskDone .taskText {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.checkbox:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+}
+
+.deleteBtn {
+  background: none;
+  color: #e74c3c;
+  font-size: 1.1rem;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.deleteBtn:hover {
+  background: rgba(231, 76, 60, 0.1);
+}
